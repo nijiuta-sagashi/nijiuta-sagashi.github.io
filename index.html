@@ -98,7 +98,7 @@ footer p{max-width:44em;margin:0 0 10px}
 <select id="unit" aria-label="ユニットで絞り込む"></select>
 <select id="sort" aria-label="並び順"><option value="new">新しい順</option><option value="old">古い順</option><option value="view">再生回数が多い順</option><option value="len">短い順</option><option value="song">曲名順</option></select>
 <button id="fav" aria-pressed="false">お気に入り</button>
-<button id="rnd">おまかせ1曲</button>
+<button id="rnd">ランダム1曲</button>
 </div>
 <div class="kind" id="kind" role="group" aria-label="歌った人数で絞り込む" hidden></div>
 <div class="info"><p id="count" aria-live="polite"></p><button class="link" id="other" hidden></button><button class="link" id="clear" hidden>条件をリセット</button></div>
@@ -168,8 +168,8 @@ function draw(){
   for(const b of $('kind').children){const g=b.dataset.g,c=m[g]||0;b.textContent=KIND[g]+' '+c.toLocaleString();b.setAttribute('aria-pressed',s.kind===g);b.disabled=!c&&s.kind!==g}}
  $('sort').value=s.sort;for(const f of 'qn')if($(f).value!==s[f])$(f).value=s[f];
  $('fav').setAttribute('aria-pressed',s.fav);
- $('count').textContent=picked?'おまかせで選んだ1曲です':(s.song?'「'+title(s.song)+'」の':'')+NAME[s.k]+(s.kind?'（'+KIND[s.kind]+'）':'')+' '+r.length.toLocaleString()+'本';
- $('rnd').textContent=picked?'もう1曲おまかせ':'おまかせ1曲';
+ $('count').textContent=picked?'ランダムで選んだ1曲です':(s.song?'「'+title(s.song)+'」の':'')+NAME[s.k]+(s.kind?'（'+KIND[s.kind]+'）':'')+' '+r.length.toLocaleString()+'本';
+ $('rnd').textContent=picked?'もう1曲ランダム':'ランダム1曲';
  $('other').hidden=!!picked||!f||!rest;$('other').textContent=NAME[o]+'にも'+rest.toLocaleString()+'本あります';$('clear').hidden=!f&&!picked;$('clear').textContent=picked?'一覧に戻る':'条件をリセット';
  $('list').className=s.k;$('list').innerHTML=found.slice(0,shown).map(card).join('');more();
  $('none').hidden=!!r.length;$('rnd').disabled=!r.length;
