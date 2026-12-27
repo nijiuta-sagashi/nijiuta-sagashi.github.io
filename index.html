@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>にじ歌さがし｜にじさんじの歌ってみた検索（非公式）</title>
+<meta name="description" content="にじさんじ所属ライバーの歌ってみた動画を、曲名・ライバー・ユニットから探せる非公式ファンサイトです。">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:site_name" content="にじ歌さがし"><meta property="og:title" content="にじ歌さがし">
+<meta property="og:description" content="にじさんじ所属ライバーの歌ってみた動画を、曲名・ライバー・ユニットから探せる非公式ファンサイトです。"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://nijiuta-sagashi.github.io/"><meta property="og:url" content="https://nijiuta-sagashi.github.io/"><meta property="og:image" content="https://nijiuta-sagashi.github.io/og.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1926);--ink:light-dark(#1d1a2b,#f6f2ff);--sub:light-dark(#5b566e,#b9b3cc);--line:light-dark(#d9d5e3,#443e58);--top:light-dark(#ffcf33,#4a3a00);--field:light-dark(#fff,#292436);--on:light-dark(#1d1a2b,#ffcf33);--onink:light-dark(#fff,#1d1a2b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+header,main,footer{padding-inline:max(16px,calc((100vw - 1240px)/2),4vw)}
+header{background:var(--top);padding-block:24px 0}
+h1{font:400 clamp(30px,6vw,46px)/1.1 "Dela Gothic One","Hiragino Sans",sans-serif;margin:0}
+header p{margin:8px 0 20px}
+button,input,select{font:inherit;color:inherit;min-height:44px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #e0366f;outline-offset:2px}
+.tabs{display:flex;gap:6px}
+.tabs button{flex:1;max-width:300px;border:0;border-radius:14px 14px 0 0;background:light-dark(#e9b514,#332800);padding:12px 10px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;line-height:1.25;text-align:start}
+.tabs button[aria-selected=true]{background:var(--bg)}
+.tabs i{flex:none;border:3px solid currentColor;border-radius:4px}
+.tabs i.l{width:34px;height:21px}.tabs i.s{width:19px;height:32px}
+.tabs small{display:block;font-size:13px;font-weight:500}
+.tools{display:grid;grid-template-columns:repeat(6,1fr) auto auto;gap:10px;padding-block:20px 12px}
+.find{grid-column:span 4}.tools select{grid-column:span 2}
+.find label{display:block;font-weight:700;margin-bottom:4px}
+.tools input,.tools select,.tools button{width:100%;border:1.5px solid var(--line);border-radius:10px;background:var(--field);padding:0 12px}
+.tools button{white-space:nowrap;font-weight:700}
+.tools button[aria-pressed=true],#rnd{background:var(--on);color:var(--onink);border-color:var(--on)}
+.find{position:relative}
+.sug{position:absolute;z-index:5;top:calc(100% + 6px);left:0;width:max(100%,min(440px,calc(100vw - 32px)));max-height:min(60vh,460px);overflow-y:auto;margin:0;padding:6px;list-style:none;background:var(--field);border:1.5px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #1d1a2b40}
+.sug[hidden]{display:none}
+.sug li{display:grid;grid-template-columns:5.2em 1fr auto;gap:0 10px;align-items:center;min-height:44px;padding:6px 10px;border-radius:8px;cursor:pointer;line-height:1.35}
+.sug li[aria-selected=true],.sug li:hover{background:var(--top)}
+.sug b{font-weight:700;overflow-wrap:anywhere}#sug small{font-size:13px;color:var(--sub)}.sug b small{display:block;font-weight:500}
+.sug li[aria-selected=true] small,.sug li:hover small{color:inherit}
+.kind{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.kind[hidden]{display:none}
+.kind button{border:1.5px solid var(--line);border-radius:99px;background:var(--field);padding:0 16px;font-weight:700}
+.kind button[aria-pressed=true]{background:var(--on);color:var(--onink);border-color:var(--on)}.kind button:disabled{opacity:.5;cursor:default}
+@media(max-width:600px){.kind{gap:6px}.kind button{flex:auto;padding:0 10px}}
+.info{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;min-height:44px;margin-bottom:8px}
+.info p{margin:0;color:var(--sub)}
+.link{border:0;background:none;padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:700;text-align:start}
+#list{list-style:none;margin:0;padding:0 0 56px;display:grid;gap:28px 18px}
+#list.L{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+#list.S{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 14px}
+.cover{display:block;position:relative;overflow:hidden;border-radius:12px;container-type:inline-size;color:#1d1a2b;text-decoration:none;aspect-ratio:16/9}
+.S .cover{aspect-ratio:9/16;border-radius:16px}
+.cover svg{position:absolute;inset:0;width:100%;height:100%}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+footer a{color:inherit}
+dialog{border:0;padding:0;margin:auto;background:var(--bg);color:var(--ink);border-radius:16px;width:min(960px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog.S{width:min(420px,calc(100vw - 24px),max(240px,calc((100dvh - 170px)*.5625)))}
+dialog::backdrop{background:#1d1a2bcc}
+#play{aspect-ratio:16/9;background:#000}.S #play{aspect-ratio:9/16}
+#play iframe{display:block;width:100%;height:100%;border:0}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:12px 16px 16px}.bar div{flex:1 1 220px}
+.bar p{margin:0}.bar .n{font-size:14px;color:var(--sub)}
+.bar a,.bar button{min-height:44px;display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--field);color:var(--ink);padding:0 14px;font-weight:700;text-decoration:none}
+.cover span{position:absolute;right:8px;bottom:8px;background:#1d1a2b;color:#fff;border-radius:6px;padding:1px 8px;font-size:14px;font-weight:700}
+.cover:hover+.meta .t{text-decoration:underline}
+.t{margin:0;font-size:17px;line-height:1.4;font-weight:700;overflow-wrap:anywhere}.meta .t{font-size:17px;color:var(--ink)}
+.meta{display:grid;grid-template-columns:1fr 44px;margin-top:6px}
+.who button{border:0;background:none;padding:0;font-weight:700;text-align:start;min-height:32px;margin-right:12px}
+.who button:hover{text-decoration:underline}
+.meta p{margin:0;font-size:14px;color:var(--sub)}
+.meta .link{font-size:14px;min-height:36px;color:var(--ink)}
+.fav{border:0;background:none;padding:0;width:44px;height:44px;display:grid;place-items:center}
+.fav svg{width:24px;fill:none;stroke:currentColor;stroke-width:2}
+.fav[aria-pressed=true] svg{fill:#e0366f;stroke:#e0366f}
+#none{padding:32px 0 72px}
+footer{background:var(--top);padding-block:28px 40px}
+footer p{max-width:44em;margin:0 0 10px}
+@media(max-width:1000px){.tools{grid-template-columns:1fr 1fr}.tools select{grid-column:auto}#sort{grid-column:1/-1}.find{grid-column:auto}}
+@media(max-width:600px){.find{grid-column:1/-1}}
+.who .unit{border:1.5px solid var(--line);border-radius:99px;padding:0 12px;font-size:14px}
+#more{display:block;width:min(100%,360px);margin:0 auto 64px;border:1.5px solid var(--line);border-radius:10px;background:var(--field);font-weight:700}#more[hidden]{display:none}#list:not(:empty){padding-bottom:36px}
+</style></head><body>
+<header>
+<h1>にじ歌さがし</h1>
+<p>にじさんじの歌ってみた、全6,080本。非公式ファンサイトです。</p>
+<div class="tabs" role="tablist" aria-label="動画の種類">
+<button role="tab" id="tab-long" data-k="L" aria-controls="list"><i class="l"></i><span>長尺動画<small id="nL"></small></span></button>
+<button role="tab" id="tab-short" data-k="S" aria-controls="list"><i class="s"></i><span>ショート<small id="nS"></small></span></button>
+</div>
+</header>
+<main>
+<div class="tools">
+<div class="find"><label for="q">曲名でさがす</label><input id="q" type="search" placeholder="曲名・原曲のアーティスト" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug"><ul class="sug" id="sug" role="listbox" aria-label="曲名の候補" hidden></ul></div>
+<div class="find"><label for="n">ライバー・ユニットでさがす</label><input id="n" type="search" placeholder="ライバー名・ユニット名" autocomplete="off" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="sug2"><ul class="sug" id="sug2" role="listbox" aria-label="ライバーとユニットの候補" hidden></ul></div>
+<select id="who" aria-label="ライバーで絞り込む"></select>
+<select id="unit" aria-label="ユニットで絞り込む"></select>
+<select id="sort" aria-label="並び順"><option value="new">新しい順</option><option value="old">古い順</option><option value="view">再生回数が多い順</option><option value="len">短い順</option><option value="song">曲名順</option></select>
+<button id="fav" aria-pressed="false">お気に入り</button>
+<button id="rnd">おまかせ1曲</button>
+</div>
+<div class="kind" id="kind" role="group" aria-label="歌った人数で絞り込む" hidden></div>
+<div class="info"><p id="count" aria-live="polite"></p><button class="link" id="other" hidden></button><button class="link" id="clear" hidden>条件をリセット</button></div>
+<ul id="list"></ul>
+<button id="more" hidden>もっと見る</button>
+<p id="none">曲の一覧を読み込んでいます。</p>
+</main>
+<footer>
+<p>カードを押すと、その場でYouTubeの動画を再生できます。動画とサムネイルはYouTubeから直接表示していて、このサイトには置いていません。</p>
+<p>掲載しているのは、2018年以降に公開された歌ってみたのうち、探せたもので、いまも見られる動画です。最終確認は<span id="asof">2026年12月27日</span>です。動画の公開日、長さ、縦横はYouTubeの情報で、公開日は日本時間で載せています。再生回数は<span id="vday"></span>YouTubeの数字で、1万回以上は1万回単位で表示しています。ライバーが参加した、にじさんじ以外のチャンネルの動画も含みます。</p>
+<p>曲名、原曲、ライバーは、動画のタイトルや説明文から自動で読み取ったものが多く、まちがいや抜けがあるかもしれません。オリジナル曲、切り抜き、踊っただけの動画は、できるかぎり除いています。題名が同じでも原曲がちがう歌は、別の曲として分けています。</p>
+<p>ANYCOLOR株式会社およびにじさんじとは関係のない、個人のファンが運営する非公式サイトです。</p>
+<p><a href="about.html">このサイトについて・プライバシー</a>　<a href="https://www.youtube.com/t/terms">YouTube利用規約</a></p>
+</footer>
+<dialog id="dlg" aria-labelledby="dt"><div id="play"></div><div class="bar"><div><p class="t" id="dt"></p><p class="n" id="dn"></p></div><a id="yt" target="_blank" rel="noopener">YouTubeで見る</a><button id="shut">閉じる</button></div></dialog>
+<script>
+{
+// songs.json の1行 = [種類, YouTubeのID, 曲名, 原曲のアーティスト(分かった場合), 歌っているライバー, 秒数, 公開日, 補足, [ユニット], 曲名の読み]
+let D=[];
+// views.json の再生回数。1万回単位(切り捨て)で見せ、回数が非公開の動画は何も出さない
+let views={};const man=v=>v==null?'':v<1e4?v.toLocaleString()+'回':(v>=1e8?Math.floor(v/1e8)+'億':'')+(v%1e8>=1e4?Math.floor(v%1e8/1e4).toLocaleString()+'万':'')+'回';
+// 検索用の読み
+const Y={'楓刀京明雨葛':'かえでかたなきょうめいうかつ','海夜叉神':'うみやしゃがみ','私立願ヶ丘高校':'しりつねがいがおかこうこう','聖MTP女学院':'せいえむてぃーぴーじょがくいん','郡道美玲':'ぐんどうみれい','雪月シスターズ':'ゆきづきしすたーず せつげつしすたーず','HEROES':'ひーろーず','SKB部':'えすけーびーぶ','うんち教':'うんちきょう','にじさんじオカルト研究部':'にじさんじおかるとけんきゅうぶ','にじさんじダンス部':'にじさんじだんすぶ','とこ尊楓リゼるる':'とこみことかえでりぜるる','あの8人':'あのはちにん','cresc.':'くれっしぇんど','Twinkle':'とぅいんくる','JuvveL':'じゅえる','53RENADE':'せれなーで','Victoria Brightshield':'ゔぃくとりあ','Kunai Nakasato':'くない なかさと','EnnaMillie':'えなみりー','PetRika':'ぺとりか','Room4S':'るーむふぉーえす','Rotty&Notty':'ろってぃあんどのってぃ','TSN':'てぃーえすえぬ','Zeffiro':'ぜふぃーろ','にじさんじ狂犬ズ':'にじさんじきょうけんず','べしゃり隊':'べしゃりたい','ヴァンパイア集会で会いましょう':'ゔぁんぱいあしゅうかいであいましょう','刀リリ':'かたなりり とうりり','双龍会':'そうりゅうかい','夜猫部':'よるねこぶ よねこぶ','晴レぼぴ':'はれぼぴ','森枝':'もりえだ','楽陽':'らくよう','満身創痍ズ':'まんしんそういず','石子持家':'いしこもちけ いしこもちや','紅のライヘンバッハ':'くれないのらいへんばっは くれらい','素DT':'すでぃーてぃー','腐ルーチーズ':'ぶるーちーず ふるーちーず bluecheese','舞ちぐ':'まいちぐ','酒やメロウ':'さけやめろう さかやめろう','限界コンビ':'げんかいこんび','雨森久遠':'あめもりくおん あまもりくおん','EXゲーマーズ':'いーえっくすげーまーず','Y4T4':'やた','6WS':'しっくすだぶりゅーえす','AlleXceed Familia':'あれくしーどふぁみりあ axf','D.D.D':'でぃーでぃーでぃー ddd','Denauth':'でなうす','Ethyria':'えしりあ','Haunted Rock Club':'ほーんてっどろっくくらぶ','LazuLight':'らずらいと','PopCop':'ぽっぷこっぷ','SIN-CHRONICITY':'しんくろにしてぃ','WANNYANZ':'わんにゃんず','XSOLEIL':'それいゆ','Y4T4にょ':'やたにょ','Y4T4男':'やたお やたおとこ','le jouet':'るじゅえ lejouet','petit fleurs':'ぷちふるーる','rufome':'るふぉみー','†咎人†':'とがびと','にじさんじ研究者組':'にじさんじけんきゅうしゃぐみ','ハリオ家':'はりおけ','ロケット団':'ろけっとだん','ロリ組':'ろりぐみ','楓刀京明千葛':'やんきーぐみ ヤンキー組','楽団V!VO':'がくだんびーぼ vivo','赤の組織':'あかのそしき','미안하다피나야':'みあなだぴなや','マジョマリティ':'まじょまりてぃ ちちやま 乳山','ソン・ミア':'송미아 song mia','ハン・チホ':'한치호 han chiho','Hex Haywire':'ヘックス・ヘイワイヤー','Bloom♡':'ぶるーむ','SSR組':'えすえすあーるぐみ','もぐも組':'もぐもぐみ','にじお芝居同好会':'にじおしばいどうこうかい','鈴谷と鈴木':'すずやとすずき',"JK組":"じぇーけーぐみ","Crossick":"くろしっく","Klime":"くらいむ","NØVA":"のゔぁ nova","Ranunculus":"らなんきゅらす","SilverDevilS":"しるばーでびるす","UnisonChouette":"ゆにぞんしゅえっと","ERRors":"えらーず","ErgK":"えるご","2時だとか":"にじだとか","Dの石":"でぃーのいし","BGクラブ":"びーじーくらぶ","せせらぎ組":"せせらぎぐみ","ミュージカル組":"みゅーじかるぐみ","世怜音女学院演劇同好会":"せれいねじょがくいんえんげきどうこうかい","全部僕達の声":"ぜんぶぼくたちのこえ","夜王国":"よるおうこく","夢星家":"ゆめほしけ","情報差分組":"じょうほうさぶんぐみ","楓と美兎":"かえでとみと","葉桜ちレ":"はざくられ","解散GIG":"かいさんぎぐ","黒夢町":"くろゆめまち","レバガチャ組":"ればがちゃぐみ","ヴァンパイア集会":"ゔぁんぱいあしゅうかい","きらきら温泉":"きらきらおんせん","りむぱた姉妹":"りむぱたしまい","にじさんじ元2期生":"にじさんじもとにきせい","にじプロセカ部":"にじぷろせかぶ","名伽尾アズマ":"なかおあずま nakao azuma","八朔ゆず":"はっさくゆず hassaku yuzu","レグルシュ・ライオンハート":"regulush lionheart","YAMILLION":"やみりおん","ILUNA":"いるな","Krisis":"くらいしす","にじSSS":"にじえすえすえす","i's":"あいず","2時から3時のしぇあはうす。":"にじからさんじのしぇあはうす にじしぇあ","Cellmates":"せるめいつ","FAC2RS":"ふぁくとぅーるず",皇れお:'すめらぎれお sumeragi reo',綺沙良:'きさら kisara',北見遊征:'きたみゆうせい kitami yusei',渚トラウト:'なぎさとらうと nagisa trout',倉持めると:'くらもちめると kuramochi meruto',猫屋敷美紅:'ねこやしきみく nekoyashiki miku',珠乃井ナナ:'たまのいなな tamanoi nana','ミラン・ケストレル':'milan kestrel',城瀬いすみ:'しろせいすみ shirose isumi',鷹宮リオン:'たかみやりおん takamiya rion',葉加瀬冬雪:'はかせふゆき hakase fuyuki','フレン・E・ルスタリオ':'furen lustario',酒寄颯馬:'さかよりそうま sakayori soma',葛葉:'くずは kuzuha',星導ショウ:'ほしるべしょう hoshirube sho',町田ちま:'まちたちま machita chima',渡会雲雀:'わたらいひばり watarai hibari',緋八マナ:'ひばちまな hibachi mana',叢雲カゲツ:'むらくもかげつ murakumo kagetsu',男虎:'おのとら ono tora',小々波いるか:'ここなみいるか kokonami iruka',緑仙:'りゅーしぇん ryushen','シェリン・バーガンディ':'shellin burgundy','ジョー・力一':'じょーりきいち joe rikiichi',甲斐田晴:'かいだはる kaida haru',榊ネス:'さかきねす sakaki ness',御子神琴音:'みこがみことね mikogami kotone',佐伯イッテツ:'さいきいってつ saiki ittetsu',宇佐美リト:'うさみりと usami rito',セフィナ:'seffyna',司賀りこ:'しがりこ shiga riko',弦月藤士郎:'げんづきとうじろう genzuki tojiro',白砂あやね:'しらさあやね shirasa ayane','アンジュ・カトリーナ':'ange katrina',える:'elu',矢車りね:'やぐるまりね yaguruma rine',不破湊:'ふわみなと fuwa minato',篠宮ゆの:'しのみやゆの shinomiya yuno',壱百満天原サロメ:'ひゃくまんてんばらさろめ hyakumantenbara salome',樋口楓:'ひぐちかえで higuchi kaede',"水面まどか":"みなもまどか minamo madoka","魔界ノりりむ":"まかいのりりむ makaino ririmu","Elira Pendora":"エリーラ・ペンドラ","星川サラ":"ほしかわさら hoshikawa sara","Uki Violeta":"浮奇・ヴィオレタ うき","剣持刀也":"けんもちとうや kenmochi toya","加賀美ハヤト":"かがみはやと kagami hayato","千凛あゆむ":"せんりあゆむ senri ayumu","Aia Amare":"アイア・アマレ","花籠つばさ":"はなかごつばさ hanakago tsubasa","九里詠太":"くりえいた kuri eita","Maria Marionette":"マリア・マリオネット","Ren Zotto":"レン・ゾット","BY THE BEAT":"バイザビート","Petra Gurin":"ペトラ・グリン","梢桃音":"こずえもね kozue mone","ミン・スハ":"민수하 min suha","四季凪アキラ":"しきなぎあきら shikinagi akira","Millie Parfait":"ミリー・パフェ","Vantacrow Bringer":"ベンタクロウ・ブリンガー","ましろ爻":"ましろめめ mashiro meme","健屋花那":"すこやかな sukoya kana","伏見ガク":"ふしみがく fushimi gaku","Doppio Dropscythe":"ドッピオ・ドロップサイズ","Rei7":"れいな","Scarle Yonaguni":"スカーレ・ヨナグニ","Klara Charmwood":"クララ・チャームウッド","Enna Alouette":"エナー・アールウェット","ソフィア・ヴァレンタイン":"sophia valentine","レヴィ・エリファ":"levi elipha","Vezalius Bandage":"ヴェザリウス・バンデージ","ロビュスト・ファクトゥール":"fac2rs robuste facteur","魁星":"かいせい kaisei","リュール・ファクトゥール":"fac2rs facteur","赤城ウェン":"あかぎうぇん akagi wen","伊波ライ":"いなみらい inami rai","小柳ロウ":"こやなぎろう koyanagi rou","イ・ロハ":"イロハ lee roha","ラトナ・プティ":"ratna petit","風楽奏斗":"ふうらかなと fura kanato","叶":"かなえ kanae","レオス・ヴィンセント":"leos vincent","三枝明那":"さえぐさあきな saegusa akina","神永タイガ":"かみながたいが kaminaga taiga","フミ":"fumi","社築":"やしろきずく yashiro kizuku","立伝都々":"たちつてとと tachitsute toto","雲母たまこ":"きららたまこ kirara tamako","七瀬すず菜":"ななせすずな nanase suzuna","栞葉るり":"しおりはるり shioriha ruri","Aadya":"アーディヤ","Alban Knox":"アルバーン・ノックス","Amicia Michella":"アミシア・ミシェラ","Claude Clawmark":"クロード・クローマーク","Derem Kado":"デレム・カド","Etna Crimson":"エトナ・クリムゾン","Finana Ryugu":"フィナーナ・竜宮","Freodore":"フレオドール","Fulgur Ovid":"ファルガー・オーヴィド","Hana Macchia":"ハナ・マキア","Ike Eveland":"アイク・イーヴランド","Kaelix Debonair":"ケイリクス・デボネア","Kotoka Torahime":"虎姫コトカ","Kyo Kaneko":"金子鏡","Layla Alstroemeria":"ライラ・アルストロエメリア","Luca Kaneshiro":"ルカ・カネシロ","Meloco Kyoran":"狂蘭メロコ","Mika Melatika":"ミカ・メラティカ","Miyu Ottavia":"ミユ・オッタヴィア","Nara Haramaung":"ナラ・ハラマウン","Nina Kosaka":"狐坂ニナ","Pomu Rainpuff":"ポム・レインパフ","Rai Galilei":"ライ・ガリレイ","Reimu Endou":"遠藤霊夢","Reza Avanluna":"レザ・アヴァンルナ","Riksa Dhirendra":"リクサ・ディレンドラ","Rosemi Lovelock":"ロゼミ・ラブロック","Selen Tatsuki":"セレン・龍月","Shu Yamino":"闇ノシュウ","Sonny Brisko":"サニー・ブリスコー","Taka Radjiman":"タカ・ラジマン","Ver Vermillion":"ヴェール・ヴァーミリオン","Vox Akuma":"ヴォックス・アクマ","VΔLZ":"ばるつ valz","Xia Ekavira":"シア・エカヴィラ","ZEA Cornelia":"ゼア・コルネリア","Zeal Ginjoka":"ジール・ギンジョウカ","Nornis":"のるにす","ROF-MAO":"ろふまお","VOLTACTION":"ぼるたくしょん","ChroNoiR":"くろのわーる","いずれ菖蒲か杜若":"あやかき","えま★おうがすと":"emma august","でびでび・でびる":"debidebi debiru","アルス・アルマル":"ars almal","イブラヒム":"ibrahim","イ・オン":"lee on","イ・シウ":"lee siu","エクス・アルビオ":"ex albio","エリー・コニファー":"eli conifer","オリバー・エバンス":"oliver evans","ガオン":"gaon","ギルザレンIII世":"ぎるざれんさんせい gilzaren","グウェル・オス・ガール":"gwelu os gar","コ・ヤミ":"ko yami","シスター・クレア":"sister claire","シン・キル":"shin kiru","シン・ユヤ":"shin yuya","ジユ":"jiyu","セラフ・ダズルガーデン":"seraph dazzlegarden","チェ・アラ":"chae ara","ドーラ":"dola","ナギ":"nagi","ナ・セラ":"na sera","ニュイ・ソシエール":"nui sociere","ヌン・ボラ":"nun bora","ハユン":"hayun","ベルモンド・バンデラス":"belmond banderas","メリッサ・キンレンカ":"melissa kinrenka","モイラ":"moira","ヤン・ナリ":"yang nari","リゼ・ヘルエスタ":"lize helesta","リュ・ハリ":"ryu hari","ルイス・キャミー":"luis cammy","ルンルン":"lunlun","レイン・パターソン":"lain paterson","ローレン・イロアス":"lauren iroas","一橋綾人":"ひとつばしあやと","七次元生徒会！":"ななじげんせいとかい","久遠千歳":"くどうちとせ kudou chitose","五十嵐梨花":"いがらしりか igarashi rika","五木左京":"いつきさきょう itsuki sakyo","今宵、××と夢を見る。":"こよい、ゆめをみる","先斗寧":"ぽんとねい ponto nei","出雲霞":"いずもかすみ izumo kasumi","勇気ちひろ":"ゆうきちひろ yuki chihiro","北小路ヒスイ":"きたこうじひすい kitakoji hisui","十河ののは":"とがわののは togawa nonoha","卯月コウ":"うづきこう uzuki kou","周央サンゴ":"すおうさんご suo sango","塚原大地":"つかはらだいち tsukahara daichi","夕陽リリ":"ゆうひりり yuhi riri","夜牛詩乃":"やぎゅうしの yagyu shino","夜見れな":"よるみれな yorumi rena","夢月ロア":"ゆづきろあ yuzuki roa","夢追翔":"ゆめおいかける yumeoi kakeru","天ヶ瀬むゆ":"あまがせむゆ amagase muyu","天宮こころ":"あまみやこころ amamiya kokoro","奈羅花":"ならか naraka","宇志海いちご":"うしみいちご ushimi ichigo","安土桃":"あづちもも azuchi momo","家長むぎ":"いえながむぎ ienaga mugi","小清水透":"こしみずとおる koshimizu toru","小野町春香":"おのまちはるか onomachi haruka","山神カルタ":"やまがみかるた yamagami karuta","御伽原江良":"おとぎばらえら otogibara era","愛園愛美":"あいぞのまなみ aizono manami","戌亥とこ":"いぬいとこ inui toko","成瀬鳴":"なるせなる naruse naru","文野環":"ふみのたまき fumino tamaki","早乙女ベリー":"さおとめべりー saotome berry","早瀬走":"はやせそう hayase sou","明楽レイ":"あきられい akira ray","春崎エアル":"はるさきえある harusaki air","月ノ美兎":"つきのみと tsukino mito","月見しずく":"つきみしずく tsukimi shizuku","朝ノ瑠璃":"あさのるり asano ruri","朝日南アカネ":"あさひなあかね asahina akane","本間ひまわり":"ほんまひまわり honma himawari","来栖夏芽":"くるすなつめ kurusu natsume","東堂コハク":"とうどうこはく todo kohaku","桜凛月":"さくらりつき sakura ritsuki","森中花咲":"もりなかかざき morinaka kazaki","椎名唯華":"しいなゆいか shiina yuika","海妹四葉":"うみせよつは umise yotsuha","渋谷ハジメ":"しぶやはじめ shibuya hajime","瀬戸美夜子":"せとみやこ seto miyako","物述有栖":"ものべありす monobe alice","獅子堂あかり":"ししどうあかり shishido akari","白雪巴":"しらゆきともえ shirayuki tomoe","相羽ういは":"あいばういは aiba uiha","石神のぞみ":"いしがみのぞみ ishigami nozomi","神田笑一":"かんだしょういち kanda shoichi","空星きらめ":"そらほしきらめ sorahoshi kirame","竜胆尊":"りんどうみこと rindou mikoto","童田明治":"わらべだめいじ warabeda meiji","笹木咲":"ささきさく sasaki saku","舞元啓介":"まいもとけいすけ maimoto keisuke","花畑チャイカ":"はなばたけちゃいか hanabatake chaika","葉山舞鈴":"はやままりん ohayama marin","蝸堂みかる":"かどうみかる kadou mikaru","西園チグサ":"にしぞのちぐさ nishizono chigusa","赤羽葉子":"あかばねようこ akabane youko","轟京子":"とどろききょうこ todoroki kyoko","遠北千南":"あちきたちなみ achikita chinami","鈴原るる":"すずはらるる suzuhara lulu","鈴木勝":"すずきまさる suzuki masaru","鈴谷アキ":"すずやあき suzuya aki","鈴鹿詩子":"すずかうたこ suzuka utako","鏑木ろこ":"かぶらきろこ kaburaki roco","長尾景":"ながおけい nagao kei","雨森小夜":"あめもりさよ amemori sayo","雪城眞尋":"ゆきしろまひろ yukishiro mahiro","静凛":"しずかりん shizuka rin","飛鳥ひな":"あすかひな asuka hina","魔使マオ":"まつかいまお matsukai mao","黒井しば":"くろいしば kuroi shiba","黛灰":"まゆずみかい mayuzumi kai","Speciale":"すぺちゃーれ","Oriens":"おりえんす","Idios":"いでぃおす","3SKM":"さんすくみ","Sepiast":"せぴあすと","Rain Drops":"れいんどろっぷす","織姫星":"おりひめぼし","SMC組":"えすえむしーぐみ すめし","ド葛本社":"どくずほんしゃ","フ景罪":"ふけいざい","舞元力一":"まいもとりきいち","太陽組":"たいようぐみ","月組":"つきぐみ","お屋敷組":"おやしきぐみ","音色は紫":"ねいろはむらさき","みたらし団":"みたらしだん","チューリップ組":"ちゅーりっぷぐみ","バイト組":"ばいとぐみ","にじさんじ1期生":"にじさんじいっきせい","SEEDs1期生":"しーずいっきせい","Lilly Crown":"りりーくらうん りりくら","TRiNITY":"とりにてぃー","Twilime":"とわいらいむ"};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s・!！.、,×∞]/g,'');
+const store={get(k,v){try{return JSON.parse(localStorage.getItem(k))??v}catch{return v}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let favs=new Set(store.get('nijiuta-fav',[])),s={k:'L',q:'',n:'',who:'',unit:'',song:'',pick:'',kind:'',sort:'new',fav:false},shown=0,found=[];
+const STEP=60,ALL={q:'',n:'',who:'',unit:'',song:'',pick:'',kind:'',fav:false};
+// 1人で歌った歌はソロ、2人以上の歌と外部の人との共演はユニット・コラボ
+const KIND={'':'すべて',solo:'ソロ',group:'ユニット・コラボ'},kindOf=d=>d.who.length===1&&!/共演|ほか\d+名/.test(d.note)?'solo':'group';
+// 「少女レイ」と「少女レイ (Shoujo Rei)」を同じ曲名として数える
+const base=t=>norm(t.replace(/[（(].*?[)）]/g,''))||norm(t);
+const total={L:0,S:0},songs=new Map(),ver=new Map();let people=[],units=[];
+const words=q=>(q||'').split(/\s+/).map(norm).filter(Boolean);
+const hit=(k,w=words(s.q),v=words(s.n),g=s.kind)=>D.filter(d=>d.k===k&&(!s.who||d.who.includes(s.who))&&(!s.unit||d.unit.includes(s.unit))&&(!s.song||d.sk===s.song)&&(!s.fav||favs.has(d.id))&&(!g||d.kind===g)&&w.every(x=>d.key.includes(x))&&v.every(x=>d.names.includes(x)));
+const sorts={new:(a,b)=>b.date.localeCompare(a.date),old:(a,b)=>a.date.localeCompare(b.date),view:(a,b)=>(views[b.id]??-1)-(views[a.id]??-1),len:(a,b)=>a.sec-b.sec,song:(a,b)=>a.song.localeCompare(b.song,'ja')};
+const C=[['#ff8fb3','#ffd3e0'],['#6fd3e3','#c9f1f6'],['#ffcf33','#fff0b8'],['#ff9a6b','#ffd9c4'],['#b9a6ff','#e3dbff'],['#a5db6a','#def3c4']];
+function load(rows){
+ D=rows.map(([k,id,song,by,who,sec,date,note='',unit=[],yomi=''])=>({k,id,song,by,who,sec,date,note,unit,yomi}));
+ for(const d of D){d.key=norm([d.song,d.yomi,d.by].join('|'));d.names=norm([d.note,...[...d.who,...d.unit].flatMap(w=>[w,Y[w]||''])].join('|'));d.kind=kindOf(d);d.base=base(d.song);d.c=total[d.k]++%C.length;const v=ver.get(d.base)||new Set();ver.set(d.base,v.add(d.by))}
+ // 曲名が同じでも原曲がちがえば別の曲として数える
+ for(const d of D){d.sk=ver.get(d.base).size>1?d.base+'\t'+d.by:d.base;const x=songs.get(d.sk);if(x){x.n++;if(d.song.length<x.song.length)x.song=d.song;x.by||=d.by}else songs.set(d.sk,{n:1,song:d.song,by:d.by,key:d.base,yomi:norm(d.yomi),twin:ver.get(d.base).size>1})}
+ const names=f=>[...new Set(D.flatMap(d=>d[f]))].map(w=>[w,norm(Y[w]||w)]).sort((a,b)=>a[1].localeCompare(b[1],'ja')).map(p=>p[0]);
+ people=names('who');units=names('unit');}
+const len=t=>Math.floor(t/60)+':'+String(t%60).padStart(2,'0');
+const art=(k,[,b])=>{const [w,h,x,y,r]=k==='L'?[320,180,272,166,62]:[180,320,122,232,96];return `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true"><circle cx="${x}" cy="${y}" r="${r}" fill="#1d1a2b"/><g fill="none" stroke="#4b4563" stroke-width="1.5"><circle cx="${x}" cy="${y}" r="${r*.86}"/><circle cx="${x}" cy="${y}" r="${r*.72}"/><circle cx="${x}" cy="${y}" r="${r*.58}"/></g><circle cx="${x}" cy="${y}" r="${r*.4}" fill="${b}"/><circle cx="${x}" cy="${y}" r="${r*.07}" fill="#1d1a2b"/></svg>`};
+const card=d=>{const c=C[d.c],S=songs.get(d.sk),same=S.n-1,on=favs.has(d.id);
+return `<li><a class="cover" style="background:${c[0]}" href="https://www.youtube.com/${d.k==='S'?'shorts/':'watch?v='}${d.id}" target="_blank" rel="noopener" data-play="${d.id}" aria-label="${esc(d.song)}（${esc((d.who.length?d.who:d.unit).join('、'))}）を再生">${art(d.k,c)}<img alt="" loading="lazy" decoding="async" src="${PIC[d.k][0](d.id)}" data-n="0" data-t="${d.id}"><span>${len(d.sec)}</span></a>
+<div class="meta"><div><p class="t">${esc(d.song)}</p><div class="who">${d.who.map(w=>`<button data-who="${esc(w)}">${esc(w)}</button>`).join('')}${d.unit.map(u=>`<button class="unit" data-unit="${esc(u)}">${esc(u)}</button>`).join('')}</div><p>${[d.note,d.by&&'原曲 '+d.by].filter(Boolean).map(esc).join('・')}</p><p>${d.date.replace(/-0?/g,'/')} 公開${views[d.id]==null?'':'・再生 '+man(views[d.id])}</p>${same?`<button class="link" data-song="${esc(d.sk)}">同じ曲がほかに${same}本</button>`:''}${S.twin?'<p>同じ題名の別の曲もあります</p>':''}</div>
+<button class="fav" data-fav="${d.id}" aria-pressed="${on}" aria-label="${esc(d.song)}をお気に入りに入れる"><svg viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.4 3.5 9.3A4.6 4.6 0 0 1 12 6.8a4.6 4.6 0 0 1 8.5 2.5c0 6.1-8.5 11.2-8.5 11.2z"/></svg></button></div></li>`};
+const title=k=>{const x=songs.get(k);return x?x.song+(x.twin&&x.by?'／'+x.by:''):k};
+const NAME={L:'長尺動画',S:'ショート'};
+function draw(){
+ const by=!!(s.who||s.n.trim());if(!by)s.kind='';
+ const o=s.k==='L'?'S':'L',r=hit(s.k).sort(sorts[s.sort]),rest=hit(o).length,f=!!(s.q.trim()||s.n.trim()||s.who||s.unit||s.song||s.fav);
+ const picked=s.pick&&r.find(d=>d.id===s.pick);found=picked?[picked]:r;shown=Math.min(STEP,found.length);
+ document.querySelectorAll('[role=tab]').forEach(b=>b.setAttribute('aria-selected',b.dataset.k===s.k));
+ for(const k of 'LS')$('n'+k).textContent=(k==='L'?'横画面 ':'縦画面 ')+total[k].toLocaleString()+'本';
+ // 選択肢の本数は、もう片方の絞り込みを反映する
+ const n={who:{},unit:{}},add=(o,x)=>o[x]=(o[x]||0)+1;
+ for(const d of D)if(d.k===s.k){if(!s.unit||d.unit.includes(s.unit))d.who.forEach(w=>add(n.who,w));if(!s.who||d.who.includes(s.who))d.unit.forEach(u=>add(n.unit,u))}
+ const opts=(f,all,list)=>{$(f).innerHTML=`<option value="">${all}</option>`+list.filter(x=>n[f][x]||x===s[f]).map(x=>`<option value="${esc(x)}">${esc(x)}（${n[f][x]||0}）</option>`).join('');$(f).value=s[f]};
+ opts('who','すべてのライバー',people);opts('unit','すべてのユニット',units);
+ // ライバーで探したあとだけ、ソロとユニット・コラボの切り替えを出す
+ $('kind').hidden=!by;if(by){const a=hit(s.k,undefined,undefined,''),m={'':a.length};for(const d of a)add(m,d.kind);
+  if(!$('kind').children.length)$('kind').innerHTML=Object.keys(KIND).map(g=>`<button data-g="${g}"></button>`).join('');
+  for(const b of $('kind').children){const g=b.dataset.g,c=m[g]||0;b.textContent=KIND[g]+' '+c.toLocaleString();b.setAttribute('aria-pressed',s.kind===g);b.disabled=!c&&s.kind!==g}}
+ $('sort').value=s.sort;for(const f of 'qn')if($(f).value!==s[f])$(f).value=s[f];
+ $('fav').setAttribute('aria-pressed',s.fav);
+ $('count').textContent=picked?'おまかせで選んだ1曲です':(s.song?'「'+title(s.song)+'」の':'')+NAME[s.k]+(s.kind?'（'+KIND[s.kind]+'）':'')+' '+r.length.toLocaleString()+'本';
+ $('rnd').textContent=picked?'もう1曲おまかせ':'おまかせ1曲';
+ $('other').hidden=!!picked||!f||!rest;$('other').textContent=NAME[o]+'にも'+rest.toLocaleString()+'本あります';$('clear').hidden=!f&&!picked;$('clear').textContent=picked?'一覧に戻る':'条件をリセット';
+ $('list').className=s.k;$('list').innerHTML=found.slice(0,shown).map(card).join('');more();
+ $('none').hidden=!!r.length;$('rnd').disabled=!r.length;
+ $('none').textContent=s.fav&&!favs.size?'まだお気に入りがありません。カードのハートを押すと、ここに集まります。':'条件に合う'+NAME[s.k]+'は見つかりませんでした。';
+}
+// サムネイルはYouTubeから直接出す。見つからないときは次の候補、最後はレコードの絵
+const pic=f=>i=>'https://i.ytimg.com/'+f.replace('*',i),PIC={L:['vi/*/mqdefault.jpg'].map(pic),S:['vi_webp/*/oardefault.webp','vi/*/oardefault.jpg','vi/*/frame0.jpg'].map(pic)};
+$('list').addEventListener('error',e=>{const m=e.target;if(m.tagName!=='IMG')return;const u=PIC[$('list').className][++m.dataset.n];u?m.src=u(m.dataset.t):m.remove()},true);
+// その場で再生する。埋め込みが許可されていない動画と、別タブで開く操作はYouTubeへ
+let only=new Set();const dlg=$('dlg');
+$('list').addEventListener('click',e=>{const a=e.target.closest('[data-play]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey||only.has(a.dataset.play))return;e.preventDefault();
+ const d=D.find(x=>x.id===a.dataset.play);$('dt').textContent=d.song;$('dn').textContent=(d.who.length?d.who:d.unit).join('、');$('yt').href=a.href;dlg.className=d.k;dlg.showModal();
+ const f=document.createElement('iframe');f.allow='autoplay; encrypted-media; fullscreen; picture-in-picture';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.title=d.song;f.src='https://www.youtube-nocookie.com/embed/'+d.id+'?autoplay=1&playsinline=1&rel=0';$('play').replaceChildren(f)});
+dlg.addEventListener('close',()=>$('play').replaceChildren());$('shut').addEventListener('click',()=>dlg.close());dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+function more(){const n=found.length-shown;$('more').hidden=!n;$('more').textContent='もっと見る（あと'+n.toLocaleString()+'本）'}
+function grow(){if(shown>=found.length)return;const a=shown;shown=Math.min(shown+STEP,found.length);$('list').insertAdjacentHTML('beforeend',found.slice(a,shown).map(card).join(''));more();return a}
+const set=o=>{Object.assign(s,{pick:''},o);if(D.length)draw()};
+const tab=k=>{set({k});store.set('nijiuta-tab',k);try{history.replaceState(null,'',k==='L'?'#long':'#short')}catch{}};
+document.querySelectorAll('[role=tab]').forEach(b=>{b.addEventListener('click',()=>tab(b.dataset.k));b.addEventListener('keydown',e=>{if(/^Arrow(Left|Right)$/.test(e.key)){const k=s.k==='L'?'S':'L';tab(k);$(k==='L'?'tab-long':'tab-short').focus()}})});
+// 入力中の候補。曲名の欄には曲、もう一方の欄にはライバーとユニットを出す。頭から一致するものを先に出す
+const tally=f=>{const n={};for(const d of D)for(const w of d[f])n[w]=(n[w]||0)+1;return n};let nWho,nUnit,wait;
+const rank=(k,q)=>k.startsWith(q)?0:k.includes(q)?1:9,best=(a,n)=>a.filter(x=>x.r<9).sort((a,b)=>a.r-b.r||b.n-a.n).slice(0,n);
+const byName=q=>{nWho||=tally('who');nUnit||=tally('unit');
+ const names=(list,n,f,label)=>best(list.map(w=>({t:label,o:{who:'',unit:'',[f]:w},name:w,n:n[w],r:Math.min(rank(norm(w),q),...(Y[w]||'').split(' ').map(y=>y?rank(norm(y),q):9))})),6);
+ return [names(people,nWho,'who','ライバー'),names(units,nUnit,'unit','ユニット')].sort((a,b)=>(a[0]?.r??9)-(b[0]?.r??9)).flat()};
+const bySong=q=>best([...songs].map(([k,x])=>({t:'曲名',o:{song:k},name:x.song,by:x.by,n:x.n,r:Math.min(rank(x.key,q),x.yomi?rank(x.yomi,q):9)})),10);
+function combo(f,bx,list){
+ const inp=$(f),box=$(bx);let sug=[],at=-1;
+ const shut=()=>{box.hidden=true;at=-1;inp.setAttribute('aria-expanded','false');inp.removeAttribute('aria-activedescendant')};
+ const suggest=()=>{const q=norm(s[f]);sug=q&&D.length?list(q):[];if(!sug.length)return shut();
+  at=-1;box.innerHTML=sug.map((x,i)=>`<li role="option" id="${bx}-${i}" data-i="${i}" aria-selected="false"><small>${x.t}</small><b>${esc(x.name)}${x.by?`<small>原曲 ${esc(x.by)}</small>`:''}</b><small>${x.n}本</small></li>`).join('');
+  box.hidden=false;box.scrollTop=0;inp.setAttribute('aria-expanded','true');inp.removeAttribute('aria-activedescendant')};
+ // もう片方の条件は残す。それで1本もなくなるときは、選んだものだけにする
+ const pick=i=>{const x=sug[i];if(!x)return;clearTimeout(wait);shut();Object.assign(s,{pick:'',[f]:''},x.o);const o=s.k==='L'?'S':'L';
+  if(!hit(s.k).length&&!hit(o).length)Object.assign(s,ALL,x.o);if(!hit(s.k).length)s.k=o;draw()};
+ box.addEventListener('mousedown',e=>e.preventDefault());box.addEventListener('click',e=>{const l=e.target.closest('li');if(l)pick(+l.dataset.i)});
+ inp.addEventListener('blur',shut);inp.addEventListener('focus',()=>{if(s[f])suggest()});
+ inp.addEventListener('keydown',e=>{if(e.isComposing)return;
+  if(e.key==='Escape'&&!box.hidden){e.preventDefault();shut()}
+  else if(e.key==='Enter'){if(at>=0&&!box.hidden){e.preventDefault();pick(at)}else shut()}
+  else if(/^Arrow(Up|Down)$/.test(e.key)&&!box.hidden){e.preventDefault();const n=sug.length;at=e.key==='ArrowDown'?(at+1)%n:(at<=0?n:at)-1;[...box.children].forEach((l,i)=>l.setAttribute('aria-selected',i===at));box.children[at].scrollIntoView({block:'nearest'});inp.setAttribute('aria-activedescendant',bx+'-'+at)}});
+ inp.addEventListener('input',()=>{clearTimeout(wait);s[f]=inp.value;suggest();wait=setTimeout(()=>set({}),120)})}
+combo('q','sug',bySong);combo('n','sug2',byName);
+$('who').addEventListener('change',e=>set({who:e.target.value}));
+$('kind').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set({kind:b.dataset.g})});
+$('unit').addEventListener('change',e=>set({unit:e.target.value}));
+$('more').addEventListener('click',()=>{const a=grow();$('list').children[a]?.querySelector('a').focus({preventScroll:true})});
+new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting))grow()},{rootMargin:'600px'}).observe($('more'));
+$('sort').addEventListener('change',e=>set({sort:e.target.value}));
+$('fav').addEventListener('click',()=>set({fav:!s.fav}));
+$('other').addEventListener('click',()=>tab(s.k==='L'?'S':'L'));
+$('clear').addEventListener('click',()=>set(s.pick?{}:ALL));
+$('rnd').addEventListener('click',()=>{const a=hit(s.k).filter(d=>d.id!==s.pick);if(a.length)set({pick:a[Math.floor(Math.random()*a.length)].id})});
+$('list').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.fav){const i=b.dataset.fav;favs.has(i)?favs.delete(i):favs.add(i);store.set('nijiuta-fav',[...favs]);if(s.fav)draw();else b.setAttribute('aria-pressed',favs.has(i));return}
+ set({...ALL,...(b.dataset.who?{who:b.dataset.who}:b.dataset.unit?{unit:b.dataset.unit}:{song:b.dataset.song})});
+ scrollTo({top:0})});
+const fromHash=()=>({'#long':'L','#short':'S'})[location.hash];
+addEventListener('hashchange',()=>{const k=fromHash();if(k)set({k})});
+const start=async d=>{
+ const v=fetch('views.json').then(r=>r.ok?r.json():{}).catch(()=>({}));
+ try{const r=await fetch('songs.json');if(!r.ok)throw r.status;load(await r.json())}catch{$('none').textContent='曲の一覧を読み込めませんでした。ページを開き直してください。';return}
+ const w=await v;views=w.views||{};only=new Set(w.link);if(w.date)$('vday').textContent=w.date.replace(/^\d+-0?(\d+)-0?(\d+)$/,'$1月$2日')+'時点の';
+ set({k:fromHash()||(store.get('nijiuta-tab','L')==='S'?'S':'L'),...(d||{})});
+};
+start();
+}
+</script></body></html>
